@@ -127,7 +127,9 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("!!(window.pintameAtras&&pintameAtras())", r -> { if (!"true".equals(r)) finish(); });
     }
 
+    // Solo para Android 12 y anteriores; desde Android 13 se usa el registro de onCreate.
     @Override
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     public void onBackPressed() { atras(); }
 

@@ -10,8 +10,8 @@ jobs:
   compilar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
       - name: Compilar
         working-directory: android
@@ -27,6 +27,7 @@ jobs:
             echo "AAB **sin firmar**: faltan los secretos (ver play/PUBLICAR.md)." >> "$GITHUB_STEP_SUMMARY"
           fi
           bash ./gradlew --no-daemon bundleRelease assembleDebug lintRelease
+          cat app/build/reports/lint-results-release.txt || true
           rm -f "$RUNNER_TEMP/pintame.jks"
       - uses: actions/upload-artifact@v4
         with: {name: pintame-google-play, path: android/app/build/outputs/bundle/release/*.aab}
@@ -36,7 +37,7 @@ jobs:
     needs: compilar
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: {name: pintame-prueba-apk}
       - name: Activar KVM
