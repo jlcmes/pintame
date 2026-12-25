@@ -29,6 +29,17 @@ jobs:
           bash ./gradlew --no-daemon bundleRelease assembleDebug lintRelease
           cat app/build/reports/lint-results-release.txt || true
           rm -f "$RUNNER_TEMP/pintame.jks"
+      - name: Comprobar que no pide permisos ni usa bibliotecas de terceros
+        working-directory: android/app/build
+        run: |
+          M=$(find intermediates/merged_manifests/release -name AndroidManifest.xml | head -1)
+          test -s "$M"
+          if grep -n "uses-permission" "$M"; then echo "::error::La app no debe pedir permisos"; exit 1; fi
+          A=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+          if "$A" dump permissions outputs/apk/debug/app-debug.apk | grep -i "permission"; then exit 1; fi
+          (cd .. && cd .. && bash ./gradlew --no-daemon -q app:dependencies --configuration releaseRuntimeClasspath) | tee /tmp/dep.txt
+          grep -q "No dependencies" /tmp/dep.txt
+          echo "Sin permisos (tampoco internet) y sin bibliotecas de terceros." | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: {name: pintame-google-play, path: android/app/build/outputs/bundle/release/*.aab}
       - uses: actions/upload-artifact@v4
