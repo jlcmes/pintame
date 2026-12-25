@@ -41,6 +41,6 @@ adb shell input keyevent BACK
 sleep 2
 adb shell dumpsys activity activities | grep -E "ResumedActivity" | grep -q pintame
 adb logcat -d > prueba/registro.txt
-if grep -E "FATAL EXCEPTION|chromium.*(Uncaught|SyntaxError)" prueba/registro.txt; then exit 1; fi
+if grep -E "Process: io.github.jlcmes.pintame|chromium.*(Uncaught|SyntaxError|Content Security Policy)" prueba/registro.txt; then exit 1; fi
 if adb shell dumpsys package io.github.jlcmes.pintame | grep -q "android.permission"; then echo "Pide permisos"; exit 1; fi
 echo "Prueba superada"
