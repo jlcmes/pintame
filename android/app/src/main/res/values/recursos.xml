@@ -1,0 +1,1 @@
+<resources><string name="app_name">Píntame</string><color name="fondo">#FFC62E</color><color name="icono">#FFC62E</color><style name="Pintame" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/fondo</item><item name="android:colorPrimaryDark">@color/fondo</item></style></resources>

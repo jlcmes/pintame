@@ -1,0 +1,7 @@
+*.jks
+*.keystore
+clave-base64.txt
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

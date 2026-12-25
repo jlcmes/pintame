@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+
+// El juego es la misma web de la raíz del repositorio: se copia al compilar.
+def web = layout.buildDirectory.dir('web')
+def copiarWeb = tasks.register('copiarWeb', Copy) {
+    from('../..') { include 'index.html', 'manifest.webmanifest', 'icon-*.png', 'fuentes/**' }
+    into web
+}
+
+def clave = System.getenv('PINTAME_KEYSTORE')
+
+android {
+    namespace 'io.github.jlcmes.pintame'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.jlcmes.pintame'
+        minSdk 26
+        targetSdk 36
+        versionCode 1      // súbelo en 1 con cada versión que mandes a Google Play
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (clave) release {
+            storeFile file(clave)
+            storePassword System.getenv('PINTAME_PASSWORD')
+            keyAlias 'pintame'
+            keyPassword System.getenv('PINTAME_PASSWORD')
+        }
+    }
+    buildTypes { release { if (clave) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDir web } }
+}
+preBuild.dependsOn copiarWeb

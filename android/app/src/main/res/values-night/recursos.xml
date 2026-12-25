@@ -1,0 +1,1 @@
+<resources><color name="fondo">#33246B</color><style name="Pintame" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/fondo</item><item name="android:colorPrimaryDark">@color/fondo</item></style></resources>
